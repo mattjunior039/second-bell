@@ -48,4 +48,4 @@ return target 5%, 7%, 8%; share of income 10%, 20%; the same circle for every sc
 
 ## Changes
 
-None yet.
+Clarified on 22 December 2026, no cut-off changed: schools on military bases are left out, because the military owns them and some are overseas. "Operating in 2024" includes schools listed as new, added, moved to another district or reopened, not only "open".

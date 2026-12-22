@@ -15,16 +15,19 @@ CLOSED_SINCE = 2020
 SAME_PLACE_MILES = 0.15
 
 
+def band_weights(income):
+    """How much of each income band earns at least `income`, spreading its families evenly."""
+    if income > TOP_INCOME:
+        return [0.0] * 16
+    tops = [edge * 1000 for edge in BAND_EDGES[1:]]
+    lows = [edge * 1000 for edge in BAND_EDGES]
+    return [min(1, max(0, (top - income) / (top - low))) for low, top in zip(lows, tops)] + [1.0]
+
+
 def able_share(bands, income):
-    """Share of families earning at least `income`, spreading each band's families evenly."""
+    """Share of families earning at least `income`."""
     total = sum(bands)
-    if not total or income > TOP_INCOME:
-        return 0.0
-    able = bands[-1]
-    for n, low, high in zip(bands, BAND_EDGES, BAND_EDGES[1:]):
-        low, high = low * 1000, high * 1000
-        able += n * min(1, max(0, (high - income) / (high - low)))
-    return able / total
+    return sum(n * w for n, w in zip(bands, band_weights(income))) / total if total else 0.0
 
 
 def shortage(kids, spaces):

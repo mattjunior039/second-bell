@@ -1,0 +1,79 @@
+{
+ "schools": 6038,
+ "no_open_school_there": 2910,
+ "candidates": 1423,
+ "groups": {
+  "alone": 119,
+  "no_price": 26,
+  "none": 5641,
+  "partner": 252
+ },
+ "children_near": {
+  "alone": 1187556,
+  "no_price": 76571,
+  "partner": 888051,
+  "all_shortage_candidates": 2111708
+ },
+ "why_partner": {
+  "cannot_fill_only": 19,
+  "money_only": 174,
+  "both": 59
+ },
+ "national_share_short": 0.412,
+ "site_share_short": 0.322,
+ "center_sizes_unknown": 0.23,
+ "changes": {
+  "As planned": 119,
+  "Return of at least 5%": 252,
+  "Return of at least 7%": 20,
+  "Return of at least 8%": 9,
+  "Care costs at most 10% of income": 62,
+  "Care costs at most 20% of income": 135,
+  "3-mile circle": 90,
+  "10-mile circle": 121,
+  "Win one family in three": 124,
+  "Win one family in ten": 105,
+  "Other rent $6 a square foot": 33,
+  "Other rent $12 a square foot": 293,
+  "Childcare price 20% lower": 49,
+  "Childcare price 20% higher": 126,
+  "Leave out centers of unknown size": 174,
+  "Vouchers: every family can pay": 138
+ },
+ "portland": {
+  "kids": 727,
+  "able": 454,
+  "spaces": 139,
+  "price_2023": 8611,
+  "says_no": true,
+  "yes_share_elsewhere": 0.779,
+  "passed": true
+ },
+ "conversions": [
+  {
+   "place": "Detroit, MI",
+   "cost": 1000000.0,
+   "children": 76,
+   "ret": 0.0681
+  },
+  {
+   "place": "Austin, TX",
+   "cost": 3000000.0,
+   "children": 120,
+   "ret": 0.0355
+  },
+  {
+   "place": "Grand Island, NE",
+   "cost": 6500000.0,
+   "children": 150,
+   "ret": 0.0259
+  },
+  {
+   "place": "Vallejo, CA",
+   "cost": 20000000.0,
+   "children": 200,
+   "ret": 0.0151
+  }
+ ],
+ "checks": {}
+}
