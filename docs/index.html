@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Bell</title>
+<meta name="description" content="Find closed public schools near you that could reopen as childcare. A student project.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231B4775' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23FFC93C' d='M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="brand" href="#">Second Bell</a>
+  <nav aria-label="Main">
+    <a href="#find">Find a school</a>
+    <a href="#country">The country</a>
+    <a href="#how">How we know</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero">
+      <div class="wrap">
+        <h1><span id="hero-count">397</span> closed schools sit where childcare is hard to find</h1>
+        <p class="lead">Each window below is one of them, from west to east. A lit window means the school could pay its own way as a childcare center with other tenants around it. That is on paper: we have not checked whether these buildings are empty.</p>
+        <form id="search" class="search" role="search">
+          <label for="place">Find closed schools near an address or city</label>
+          <div class="row">
+            <input id="place" name="place" type="text" autocomplete="street-address" placeholder="Cerritos, CA">
+            <button type="submit">Find schools</button>
+          </div>
+          <p class="hint">Or try <span id="examples"></span></p>
+          <p id="message" class="message" role="status"></p>
+        </form>
+      </div>
+      <div class="building">
+        <div class="roof" aria-hidden="true"><span>Second Bell</span></div>
+        <div id="facade" class="facade" role="img" aria-label="A drawing of a school with one window for each closed school"></div>
+      </div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section id="find" class="wrap find" aria-labelledby="find-title">
+      <div>
+        <h2 id="find-title" tabindex="-1">Find a school</h2>
+        <p id="find-note">Search above, or pick a window on the map.</p>
+        <label class="check"><input id="show-all" type="checkbox"> Also show closed schools that are not a match</label>
+        <ol id="results" class="results"></ol>
+      </div>
+      <div id="map" class="map" role="region" aria-label="Map of closed schools. The list has the same schools as links."></div>
+    </section>
+
+    <section id="country" class="country" aria-labelledby="country-title">
+      <div class="wrap">
+        <h2 id="country-title">The country, on paper</h2>
+        <p id="country-lead" class="lead"></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Schools in each group">
+          <table>
+            <thead><tr><th scope="col">Group</th><th scope="col" class="num">Schools, on paper</th><th scope="col" class="num">Children under 6 within 5 miles</th></tr></thead>
+            <tbody id="group-rows"></tbody>
+          </table>
+        </div>
+        <h3>How solid is that number?</h3>
+        <p>Not very. We changed one assumption at a time and counted the schools that could still stand on their own, on paper.</p>
+        <table class="changes">
+          <caption class="sr">Schools that could stand on their own when one assumption changes</caption>
+          <thead class="sr"><tr><th scope="col">Assumption</th><th scope="col">Schools, on paper</th></tr></thead>
+          <tbody id="change-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="how" class="wrap how" aria-labelledby="how-title">
+      <h2 id="how-title">How we know</h2>
+      <p>We wrote the rules down before running the study. We had already seen rough counts for the first and last questions, but not for the other two. For each school that closed, we ask four questions.</p>
+      <ol>
+        <li><b>Is there a childcare shortage?</b> More than 3 children under 6 for each licensed space, and at least 500 children, within 5 miles. In rural areas we use 10 miles.</li>
+        <li><b>Can families fill it?</b> Count the children whose families could pay the local price with 15% of their income. Take away the spaces already there. At least 375 must be left.</li>
+        <li><b>Could the money work?</b> Our sample school has to return at least 6% a year at the local price, after running costs and with no borrowing.</li>
+        <li><b>Is it a candidate on paper?</b> It was a regular public school, it closed in 2020 or later, and no school was operating there in 2024.</li>
+      </ol>
+      <p>Four yeses: it could stand on its own. If only the second or third answer is no, it needs a partner, such as an employer or a city, to share the cost.</p>
+
+      <h3>We tested it on a real case</h3>
+      <p id="portland"></p>
+      <p>Four more schools were turned into childcare, or are planned to be. This is what our formula says each would return at its reported cost, counting childcare rent only. We did not score these.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Real conversions">
+        <table>
+          <thead><tr><th scope="col">Place</th><th scope="col" class="num">Reported cost</th><th scope="col" class="num">Children</th><th scope="col" class="num">Return</th></tr></thead>
+          <tbody id="conversion-rows"></tbody>
+        </table>
+      </div>
+      <p class="small">Costs come from news reports: ClickOnDetroit (September 2026), American School &amp; University (September 2023), Central Nebraska Today (December 2025) and KQED (April 2026). Some are estimates or part of the full cost.</p>
+
+      <h3>What could be wrong</h3>
+      <ul>
+        <li id="checked-note"></li>
+        <li>The national list of childcare centers is mostly from 2018 and 2019. <span id="unknown-sizes"></span> of its centers do not list a size, so we used the middle size in their state.</li>
+        <li>Rents, repairs and purchase prices are our assumptions, the same everywhere. Real buildings will differ.</li>
+        <li>Each school is judged as if it were the only one to reopen. Schools close together would share the same families.</li>
+        <li>Indiana and New Mexico do not publish childcare prices, so we give no answer on price there.</li>
+        <li>Puerto Rico and the other territories are not covered.</li>
+      </ul>
+
+      <h3>Where the numbers come from</h3>
+      <ul>
+        <li>Schools: <a href="https://educationdata.urban.org/">Urban Institute Education Data Portal</a>, federal school directory, 2015 to 2024</li>
+        <li>Children and family income: <a href="https://www.census.gov/programs-surveys/acs">US Census Bureau, American Community Survey</a>, 2019 to 2023</li>
+        <li>Childcare centers: federal Child Care Centers file (Homeland Infrastructure Foundation-Level Data)</li>
+        <li>Childcare prices: <a href="https://www.dol.gov/agencies/wb/topics/featured-childcare">US Department of Labor, National Database of Childcare Prices</a>, through 2022</li>
+        <li>Inflation: <a href="https://www.bls.gov/cpi/">US Bureau of Labor Statistics</a>, price index for day care and preschool</li>
+      </ul>
+      <p>Your search goes to OpenStreetMap to find the place. The map pictures come from Esri. We do not store what you type.</p>
+    </section>
+  </div>
+
+  <article id="school" class="wrap school" hidden></article>
+</main>
+
+<footer class="wrap">
+  <p><strong>Student project. Not an offer to sell shares.</strong></p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<noscript><p class="wrap">This page needs JavaScript to look up schools.</p></noscript>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
