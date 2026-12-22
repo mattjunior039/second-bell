@@ -1,0 +1,51 @@
+# The rules
+
+Written on 22 December 2026, before the study was run on real schools. Any later change is listed at the bottom with its reason. A rough test earlier that day had already counted closed schools and shortage areas, so questions 1 and 4 were not set blind. Questions 2 and 3 had never been run on real schools.
+
+## Which schools
+
+Regular public schools in the 50 states and DC that the federal school directory lists as closed between 2015 and 2024. Charter, special-education, vocational, alternative and online schools are left out. A school that closed twice counts once.
+
+## Four questions for each school
+
+The circle is **5 miles**, or **10 miles** if the school is in a rural area.
+
+1. **Is there a shortage?** Yes if there are more than 3 children under 6 for each licensed childcare space in the circle, and at least 500 children under 6.
+2. **Can families fill it?** Count the children in the circle whose families can afford care. Subtract every licensed space already there. Yes if at least 375 are left. A center then needs to win one in five of them to fill 75 places.
+3. **Could the money work?** Yes if the sample school earns at least 6% a year at the local childcare price, after the owner's costs and with no borrowing. This tests the area, not the building.
+4. **Is it a candidate on paper?** Yes if it closed in 2020 or later and no school was operating within 0.15 miles in 2024.
+
+## Three groups
+
+- **Could stand on its own:** yes to all four.
+- **Needs a partner:** yes to 1 and 4, no to 2 or 3.
+- **Not a match:** everything else.
+
+If 1 and 4 are yes but we have no childcare price, the site is listed as **no price**, and we do not guess.
+
+## What the words mean
+
+- **Can afford:** one child's care costs at most **15% of the family's income**. This is our choice. The government's own guideline for families who get help is 7%, and many families pay more. We also show 10% and 20%.
+- **Childcare price:** the county's usual center price, mixed as one quarter infants, one quarter toddlers and half preschoolers. If the county has no price from 2020 or later, we use the middle county in the state. Indiana and New Mexico publish no prices.
+- **Inflation:** prices are adjusted with the federal price index for day care and preschool. We compare 2023 prices with 2019–2023 family incomes. For the return we use the newest prices.
+- **Families:** each neighborhood's share of families with children who can afford care is applied to its children under 6. Inside an income band, families are assumed to be spread evenly. If the income needed is above $200,000, nobody is counted.
+- **Center size:** when the national list does not give a center's size, we use the middle size in its state.
+
+## The sample school
+
+40,000 square feet, bought for $2.0 million. 100 childcare spaces at 100 square feet and $25,000 each. $40 per square foot to repair the other 30,000 square feet, rented at $8 per square foot and 90% leased. The childcare center is 75% full and pays 15% of the tuition it collects. Running the building takes 10% of rent. These are assumptions, not a real building's accounts.
+
+## The test on a real case
+
+A converted school in Portland, Indiana has room for about 160 children and had about 30. Families could not afford it. We run question 2 on its location at the price it reported, $190 a week, adjusted back to 2023 like every other price. Indiana publishes no prices, so there is nothing else to use.
+
+It passes if question 2 says **no** there **and** says **yes** for at least 25% of all shortage-area sites that have a price. We report the result either way.
+
+## How we test the rules
+
+We change one thing at a time and count how many schools could stand on their own:
+return target 5%, 7%, 8%; share of income 10%, 20%; the same circle for every school, 3 miles or 10 miles; one family in three or one in ten; other rent $6 and $12; childcare price 20% lower and higher; centers of unknown size left out; and vouchers counted, so that every family can pay.
+
+## Changes
+
+None yet.
