@@ -1,5 +1,5 @@
 import { CITIES } from './cities.js';
-import { answers, findPlace, nearest, tidyName } from './logic.js';
+import { answers, checkedText, findPlace, handCheck, nearest, tidyName } from './logic.js';
 import { SAMPLE, showReturn, yearlyIncome, yearlyReturn } from './model.js';
 
 const $ = id => document.getElementById(id);
@@ -100,7 +100,8 @@ function showResults() {
   $('results').replaceChildren(...found.map(s => el('li', {}, mark(s.group), el('div', {},
     el('a', { href: `#school=${s.id}` }, s.title),
     el('span', {}, `${s.city}, ${s.state}, ${s.miles < 10 ? s.miles.toFixed(1) : number(s.miles)} miles away`),
-    el('span', {}, GROUPS[s.group])))));
+    el('span', {}, GROUPS[s.group]),
+    handCheck(s).short && el('span', { className: 'checked' }, handCheck(s).short)))));
   if (!map) return;
   here?.remove();
   here = L.marker([place.lat, place.lon], { keyboard: false, interactive: false, icon: L.divIcon({ className: 'here', iconSize: [16, 16] }) }).addTo(map);
@@ -136,14 +137,6 @@ const SLIDERS = [
   { key: 'tuition', label: 'Tuition for one child, per year', min: 4000, max: 40000, step: 100, show: dollars },
   { key: 'other_rent', label: 'Rent from other tenants, per square foot a year', min: 0, max: 25, step: 0.5, show: v => `$${v.toFixed(2)}` },
 ];
-const HAND_CHECK = {
-  empty: 'We looked it up: the building is empty.',
-  'in use': 'We looked it up: the building is in use, so it is not available.',
-  sold: 'We looked it up: the building was sold, so it is not available.',
-  'torn down': 'We looked it up: the building was torn down.',
-  unknown: 'We looked it up and could not tell if the building is empty.',
-};
-
 function sampleSchool(site) {
   const start = { ...SAMPLE, tuition: Math.round(site.tuition ?? 15000) };
   const now = { ...start };
@@ -216,7 +209,8 @@ function sampleSchool(site) {
 
 function showSchool(site) {
   const back = el('a', { href: place ? '#find' : '#' }, place ? `Back to schools near ${place.name}` : 'Back to all schools');
-  const check = el('p', {}, HAND_CHECK[site.check] ?? 'We have not checked this building yet, so we do not know if it is empty.');
+  const check = el('p', {}, handCheck(site).long);
+  if (site.note) check.append(' ', site.note);
   if (/^https:\/\//.test(site.link ?? '')) check.append(' ', el('a', { href: site.link }, 'See the source'), '.');
   $('school').replaceChildren(back,
     el('h1', { tabIndex: -1 }, site.title),
@@ -252,10 +246,7 @@ function drawCountry() {
   $('conversion-rows').replaceChildren(...summary.conversions.map(c => el('tr', {}, el('th', { scope: 'row' }, c.place),
     el('td', { className: 'num' }, `$${c.cost / 1e6} million`), el('td', { className: 'num' }, number(c.children)), el('td', { className: 'num' }, showReturn(c.ret)))));
   $('unknown-sizes').textContent = `${Math.round(summary.center_sizes_unknown * 100)}%`;
-  const checked = Object.values(summary.checks).reduce((a, b) => a + b, 0);
-  $('checked-note').textContent = checked
-    ? `We looked up ${checked} buildings by hand, and ${summary.checks.empty ?? 0} were empty. The rest of the list is on paper only.`
-    : 'We have not checked any building by hand yet. Some may be in use, sold or torn down.';
+  $('hero-checked').textContent = checkedText(summary.checks);
 }
 
 // ---------- Moving between the two views ----------

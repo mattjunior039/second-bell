@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answers, findPlace, nearest, tidyName } from '../docs/logic.js';
+import { answers, checkedText, findPlace, handCheck, nearest, tidyName } from '../docs/logic.js';
 
 const site = (more = {}) => ({
   id: '1', name: 'Oak', lat: 34, lon: -118, closed: 2021, rural: false, kids: 5000, spaces: 1000, able: 3000,
@@ -78,3 +78,25 @@ test('names in capitals are calmed down', () => {
   assert.equal(tidyName('P.S. 9 - ST. MARY\'S'), "P.S. 9 - St. Mary's");
   assert.equal(tidyName('Worthington TK-6 Elementary'), 'Worthington TK-6 Elementary');
 });
+
+test('a building that is taken is never offered as available', () => {
+  for (const status of ['in use', 'sold', 'torn down'])
+    assert.match(handCheck({ check: status, link: 'https://x.org' }).short, /not available/);
+  assert.match(handCheck({ check: 'empty' }).short, /empty/);
+});
+
+test('an unchecked or unclear building is never called empty', () => {
+  assert.match(handCheck({ check: null }).long, /do not know if it is empty/);
+  assert.match(handCheck({ check: 'unknown' }).long, /could not tell/);
+  assert.equal(handCheck({ check: null }).short, '');
+});
+
+test('the count of taken buildings leaves out empty and unknown ones', () => {
+  const text = checkedText({ 'in use': 28, sold: 2, 'torn down': 1, empty: 3, unknown: 16 });
+  assert.match(text, /looked up 50/);
+  assert.match(text, /31 are already in use, sold or torn down/);
+  assert.match(text, /3 were empty/);
+  assert.match(text, /could not tell for 16/);
+});
+
+test('with nothing looked up, the page says so', () => assert.match(checkedText({}), /have not checked/));

@@ -121,6 +121,17 @@ def conversions():
     return out
 
 
+def pick_50(sites):
+    """The schools to look up by hand: 25 per group, most children without a space first, one per district."""
+    s = sites.assign(need=sites.kids - rules.KIDS_PER_SPACE * sites.spaces).sort_values("need", ascending=False)
+    picked, districts = [], set()
+    for group in ("alone", "partner"):
+        d = s[(s.group == group) & ~s.leaid.isin(districts)].drop_duplicates("leaid").head(25)
+        picked += list(d.id)
+        districts |= set(d.leaid)
+    return picked
+
+
 def _checks():
     with (ROOT / "checks.csv").open() as f:
         return {r["id"]: r for r in csv.DictReader(f)}
@@ -152,8 +163,8 @@ def main():
             "price_source", "short", "fill", "money", "ret", "cand", "group"]
     sites = json.loads(base[keep].round({"lat": 5, "lon": 5, "spaces": 0, "able": 0, "tuition": 0, "ret": 5}).to_json(orient="records"))
     for s in sites:
-        s["check"] = checks.get(s["id"], {}).get("status")
-        s["link"] = checks.get(s["id"], {}).get("link")
+        found = checks.get(s["id"], {})
+        s.update(check=found.get("status"), link=found.get("link"), note=found.get("note"))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "sites.json").write_text(json.dumps(sites, separators=(",", ":")))
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))

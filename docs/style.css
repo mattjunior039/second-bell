@@ -87,6 +87,7 @@ input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--locker
 .results li { border-top: 1px solid var(--line); padding: .8rem 0; display: flex; }
 .results a { font-weight: 700; }
 .results span { display: block; }
+.results .checked { font-weight: 700; }
 .results .mark { display: inline-block; margin-top: .2rem; }
 
 /* The country */

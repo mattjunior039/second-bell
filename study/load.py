@@ -87,7 +87,7 @@ def clean_closed(closed, opened):
     o = opened[opened.latitude.notna()]
     miles = cKDTree(_points(o.latitude, o.longitude)).query(_points(c.latitude, c.longitude))[0] if len(c) else []
     return pd.DataFrame({
-        "id": c.ncessch, "name": c.school_name, "district": c.lea_name, "city": c.city_location,
+        "id": c.ncessch, "leaid": c.ncessch.str[:7], "name": c.school_name, "district": c.lea_name, "city": c.city_location,
         "state": c.state, "county": c.county_code.astype(str).str.zfill(5),
         "lat": c.latitude, "lon": c.longitude, "closed": c.year,
         "rural": c.urban_centric_locale.isin([41, 42, 43]), "open_miles": miles})

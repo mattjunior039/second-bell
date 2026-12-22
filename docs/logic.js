@@ -84,3 +84,22 @@ export async function findPlace(text, fetcher, cities = CITIES) {
   } catch { /* search is down: use the list below */ }
   return fromList(text, cities) || { error: "We couldn't find that place. Try a city and state." };
 }
+
+const CHECKS = {
+  empty: ['Checked: empty when last reported', 'We looked it up, and a source says the building was empty.'],
+  'in use': ['Checked: in use, so not available', 'We looked it up: the building is in use, so it is not available.'],
+  sold: ['Checked: sold, so not available', 'We looked it up: the building was sold, so it is not available.'],
+  'torn down': ['Checked: torn down, so not available', 'We looked it up: the building was torn down.'],
+  unknown: ['Checked: we could not tell if it is empty', 'We looked it up and could not tell if the building is empty.'],
+};
+
+export function handCheck(site) {
+  const [short, long] = CHECKS[site.check] ?? ['', 'We have not checked this building yet, so we do not know if it is empty.'];
+  return { short, long };
+}
+
+export function checkedText(checks) {
+  const n = status => checks[status] ?? 0, total = Object.values(checks).reduce((a, b) => a + b, 0);
+  if (!total) return 'We have not checked whether any of these buildings are empty.';
+  return `We looked up ${total} of them: ${n('in use') + n('sold') + n('torn down')} are already in use, sold or torn down, ${n('empty')} were empty, and we could not tell for ${n('unknown')}.`;
+}

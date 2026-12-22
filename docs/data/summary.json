@@ -75,5 +75,11 @@
    "ret": 0.0151
   }
  ],
- "checks": {}
+ "checks": {
+  "unknown": 16,
+  "in use": 28,
+  "sold": 2,
+  "empty": 3,
+  "torn down": 1
+ }
 }
