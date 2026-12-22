@@ -1,0 +1,9 @@
+[
+  {"tuition": 15000, "changes": {}, "expect": 0.06075},
+  {"tuition": 15000, "changes": {"full": 0.19}, "expect": 0.04086},
+  {"tuition": 15000, "changes": {"full": 0}, "expect": 0.03411},
+  {"tuition": 15000, "changes": {"other_rent": 12}, "expect": 0.07780},
+  {"tuition": 15000, "changes": {"other_let": 0, "repair": 0}, "expect": 0.03375},
+  {"tuition": 14578, "changes": {}, "expect": 0.06000},
+  {"tuition": 15000, "changes": {"buy": 0, "fitout": 0, "repair": 0}, "expect": null}
+]
