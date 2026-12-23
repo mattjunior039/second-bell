@@ -49,3 +49,12 @@ return target 5%, 7%, 8%; share of income 10%, 20%; the same circle for every sc
 ## Changes
 
 Clarified on 22 December 2026, no cut-off changed: schools on military bases are left out, because the military owns them and some are overseas. "Operating in 2024" includes schools listed as new, added, moved to another district or reopened, not only "open".
+
+Added on 22 December 2026, before the search it describes. Hand checks of 50 schools found only 3 empty, so we also search from the other side: buildings that their owners say are vacant. No cut-off above changed, and the national counts do not change.
+
+**A lead** is a former public school building where:
+- the owner's own document, a sale or lease listing, or a news report from 2025 or 2026 says it is vacant, surplus, or for sale or lease;
+- we found no later sale, reuse or demolition, and no signed deal with someone else;
+- questions 1 to 3 are answered for its exact location, in the same way as for every other school. It can have closed in any year, because we have direct evidence instead of question 4.
+
+**The first 10** are the leads with a shortage and a local price, ranked by children without a space (children under 6, minus 3 for each licensed space). At most one is taken from each district, and at most three may need a partner. If fewer than 10 qualify, we list fewer.
