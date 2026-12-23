@@ -2,7 +2,7 @@
 
 Second Bell is a student idea for a real estate investment trust (REIT). It would buy or lease closed public schools, rent them to a childcare center and other community tenants, and let neighbors own shares. **Student project. Not an offer to sell shares.**
 
-This repository holds the study behind the idea and the page that shows it.
+This repository holds the study behind the idea and the page that shows it. See the page at **https://mattjunior039.github.io/second-bell/**.
 
 ## What the study found
 
