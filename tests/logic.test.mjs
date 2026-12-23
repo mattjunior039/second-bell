@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answers, checkedText, findPlace, handCheck, leadText, nearest, priceText, tidyName } from '../docs/logic.js';
+import { answers, checkedText, findPlace, foundText, handCheck, leadText, nearest, priceText, tidyName } from '../docs/logic.js';
 
 const site = (more = {}) => ({
   id: '1', name: 'Oak', lat: 34, lon: -118, closed: 2021, rural: false, kids: 5000, spaces: 1000, able: 3000,
@@ -128,4 +128,12 @@ test('the price line gives a price and a lease, and says when even free is too m
   assert.equal(priceText(2071250, 'MN'), 'The most we could pay and still earn 6% is about $2.1 million, or $124,000 a year for a long lease.');
   assert.match(priceText(2071250, 'CA'), /California .* lease/);
   assert.equal(priceText(-5, 'MN'), 'Even if the school were free, it would not earn 6%.');
+});
+
+test('the search note does not hide closer closed schools', () => {
+  assert.equal(foundText([{ miles: 3 }], 0, false), 'The five closest closed schools in places short of childcare, on paper. Pick one to see its answers.');
+  assert.equal(foundText([{ miles: 3 }], 0, true), 'The five closest closed schools, on paper. Pick one to see its answers.');
+  const far = foundText([{ miles: 94 }], 2, false);
+  assert.match(far, /^No closed school in a place short of childcare within 25 miles\. The closest one is 94 miles away\./);
+  assert.match(far, /Closed schools that are not a match are nearer\. Tick the box below to see them\.$/);
 });

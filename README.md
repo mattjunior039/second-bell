@@ -1,15 +1,15 @@
 # Second Bell
 
-Second Bell is a student idea for a real estate investment trust (REIT). It would buy or lease closed public schools, rent them to a childcare center and other community tenants, and let neighbors own shares. **It is not an offer to sell shares.**
+Second Bell is a student idea for a real estate investment trust (REIT). It would buy or lease closed public schools, rent them to a childcare center and other community tenants, and let neighbors own shares. **Student project. Not an offer to sell shares.**
 
 This repository holds the study behind the idea and the page that shows it.
 
 ## What the study found
 
-- 1,423 regular public schools closed between 2020 and 2024 and had no school operating there afterward.
-- 397 of them are in places short of childcare: more than 3 children under 6 for each licensed space nearby.
-- 119 of the 397 could stand on their own **on paper**. That number depends heavily on our assumptions. It falls to 0 if a school costs $5 million and rises to 256 if it costs $1 million.
-- The federal list does not say which buildings are empty. We looked up 50, and only 3 were empty. We then searched owners' own lists and found 21 that are vacant, surplus or for sale or lease (`leads.csv`).
+- 1,417 regular public schools were listed as closed between 2020 and 2024, with no school operating there in 2024.
+- 396 of them are listed in places short of childcare, on paper: more than 3 children under 6 for each licensed space nearby.
+- 118 of the 396 could stand on their own **on paper**. That number depends heavily on our assumptions. It falls to 0 if a school costs $5 million and rises to 255 if it costs $1 million.
+- The federal list does not say which buildings are empty. We looked up 50, and only 3 were empty. We then searched owners' own lists, sale listings and news reports, and found 20 that are vacant, surplus or for sale or lease (`leads.csv`).
 
 ## What is here
 

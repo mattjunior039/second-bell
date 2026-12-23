@@ -97,6 +97,8 @@ def clean_closed(closed, opened):
     c = c.sort_values("year").drop_duplicates("ncessch", keep="last").reset_index(drop=True)
     o = opened[opened.latitude.notna()]
     miles = cKDTree(_points(o.latitude, o.longitude)).query(_points(c.latitude, c.longitude))[0] if len(c) else []
+    # A school open under its own number has not closed, even if its map point moved.
+    miles = np.where(c.ncessch.isin(opened.ncessch), 0, miles)
     return pd.DataFrame({
         "id": c.ncessch, "leaid": c.ncessch.str[:7], "name": c.school_name, "district": c.lea_name, "city": c.city_location,
         "state": c.state, "county": c.county_code.astype(str).str.zfill(5),

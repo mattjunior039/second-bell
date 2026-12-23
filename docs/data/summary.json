@@ -1,18 +1,18 @@
 {
  "schools": 6038,
- "no_open_school_there": 2910,
- "candidates": 1423,
+ "no_open_school_there": 2899,
+ "candidates": 1417,
  "groups": {
-  "alone": 119,
+  "alone": 118,
   "no_price": 26,
-  "none": 5641,
+  "none": 5642,
   "partner": 252
  },
  "children_near": {
-  "alone": 1187556,
+  "alone": 1183887,
   "no_price": 76571,
   "partner": 888051,
-  "all_shortage_candidates": 2111708
+  "all_shortage_candidates": 2108039
  },
  "why_partner": {
   "cannot_fill_only": 19,
@@ -24,28 +24,28 @@
  "center_sizes_unknown": 0.23,
  "patchy": 16,
  "changes": {
-  "As planned": 119,
-  "Return of at least 5%": 252,
+  "As planned": 118,
+  "Return of at least 5%": 251,
   "Return of at least 7%": 20,
   "Return of at least 8%": 9,
-  "Care costs at most 10% of income": 62,
-  "Care costs at most 20% of income": 135,
-  "3-mile circle": 90,
+  "Care costs at most 10% of income": 61,
+  "Care costs at most 20% of income": 134,
+  "3-mile circle": 89,
   "10-mile circle": 121,
-  "Win one family in three": 124,
-  "Win one family in ten": 105,
+  "Win one family in three": 123,
+  "Win one family in ten": 104,
   "Other rent $6 a square foot": 33,
-  "Other rent $12 a square foot": 293,
+  "Other rent $12 a square foot": 292,
   "Owner pays other tenants' bills": 0,
   "Childcare rent 10% of tuition": 13,
   "Center 67% full": 81,
-  "School costs $1 million": 256,
+  "School costs $1 million": 255,
   "School costs $5 million": 0,
   "Repairs $80 a square foot": 15,
   "Childcare price 20% lower": 49,
-  "Childcare price 20% higher": 126,
-  "Leave out centers of unknown size": 174,
-  "Vouchers: every family can pay": 138
+  "Childcare price 20% higher": 125,
+  "Leave out centers of unknown size": 173,
+  "Vouchers: every family can pay": 137
  },
  "portland": {
   "kids": 727,

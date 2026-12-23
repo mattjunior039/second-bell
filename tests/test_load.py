@@ -33,9 +33,9 @@ def test_only_states_and_dc():
 
 def test_matches_rough_test():
     # The rough test wrongly kept 67 online schools, 21 on military bases (some overseas),
-    # and 117 with a new or reopened school in the same place.
+    # 117 with a new or reopened school in the same place, and 11 open under their own number elsewhere.
     s = load.closed_schools()
-    assert abs((s.open_miles > 0.15).sum() - (3_115 - 67 - 21 - 117)) <= 10
+    assert abs((s.open_miles > 0.15).sum() - (3_115 - 67 - 21 - 117 - 11)) <= 10
 
 
 def test_unknown_center_size_uses_state_middle_value():
@@ -48,6 +48,11 @@ def test_unknown_center_size_uses_state_middle_value():
 def test_reopened_school_has_zero_open_miles():
     got = load.clean_closed(pd.DataFrame([school()]), pd.DataFrame([school(ncessch="060000000002", school_name="New Oak")]))
     assert got.open_miles[0] == pytest.approx(0, abs=1e-6)
+
+
+def test_school_still_open_under_its_own_number_has_zero_open_miles():
+    moved = school(year=2024, latitude=34.02, school_name="Oak Academy")
+    assert load.clean_closed(pd.DataFrame([school()]), pd.DataFrame([moved])).open_miles[0] == 0
 
 
 def test_school_closed_twice_appears_once():

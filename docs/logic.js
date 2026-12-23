@@ -35,6 +35,15 @@ export function leadText(lead) {
   };
 }
 
+export function foundText(found, nearerHidden, all) {
+  const miles = found[0].miles;
+  const kind = all ? '' : ' in places short of childcare';
+  return (miles > 25
+    ? `No closed school${all ? '' : ' in a place short of childcare'} within 25 miles. The closest one is ${number(miles)} miles away.`
+    : `The five closest closed schools${kind}, on paper. Pick one to see its answers.`)
+    + (nearerHidden ? ' Closed schools that are not a match are nearer. Tick the box below to see them.' : '');
+}
+
 export function priceText(top, state) {
   if (top <= 0) return 'Even if the school were free, it would not earn 6%.';
   return `The most we could pay and still earn 6% is about $${(top / 1e6).toFixed(1)} million, or $${number(top * 0.06 / 1000)},000 a year for a long lease.`

@@ -76,3 +76,9 @@ Added on 22 December 2026, after the first results but before the new counts bel
 | Repairs cost $40 a square foot | We found no good national source. Full rebuilds cost $125 to $300 | New test: $80 |
 
 **The most we could pay** is the purchase price at which the sample school earns exactly 6%. Six percent of that price is also the most we could pay each year for a long lease.
+
+## Fixes after an independent review, 22 December 2026
+
+- **Clarified, no cut-off changed:** question 4 now also says no when the school's own federal number was still operating in 2024. Before, we only looked for a school within 0.15 miles, and six schools had moved on the map. One of them, in St. Augustine, Florida, had been counted as able to stand on its own.
+- **A lead was wrong.** The source for Madrid Middle in El Monte, California says part of the property may be surplus, but the address is the district's own office. It is in use, so it is not a lead. That leaves 20 leads, and eight in the first list.
+- The Higley, Arizona rent starts at $12 and rises to $17.48 in the sixth year.
