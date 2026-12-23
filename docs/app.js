@@ -1,6 +1,6 @@
 import { CITIES } from './cities.js';
-import { answers, checkedText, findPlace, handCheck, leadText, nearest, tidyName } from './logic.js';
-import { SAMPLE, showReturn, yearlyIncome, yearlyReturn } from './model.js';
+import { answers, checkedText, findPlace, handCheck, leadText, nearest, priceText, tidyName } from './logic.js';
+import { SAMPLE, showReturn, topPrice, yearlyIncome, yearlyReturn } from './model.js';
 
 const $ = id => document.getElementById(id);
 const number = n => Math.round(n).toLocaleString('en-US');
@@ -87,7 +87,7 @@ function leadRow(lead) {
   return el('li', {}, mark(lead.group), el('div', {},
     el('b', {}, lead.name),
     el('span', {}, `${lead.address}, ${lead.city}, ${lead.state}`),
-    el('span', {}, `${GROUPS[lead.group]}, on paper. ${need}`),
+    el('span', {}, `${GROUPS[lead.group]}, on paper. ${need} ${priceText(topPrice(lead.tuition))}`),
     el('span', {}, `${lead.note} `, el('a', { href: lead.link, ariaLabel: `${source}, for ${lead.name}` }, source))));
 }
 
@@ -167,8 +167,8 @@ function sampleSchool(site) {
     if (i === 0 || i === 20) plan.append(el('div', { className: 'hall' }));
   }
 
-  const big = el('span', { className: 'return' }), line = el('p'), who = el('p');
-  const outcome = el('div', { className: 'outcome', role: 'status' }, big, line, who);
+  const big = el('span', { className: 'return' }), line = el('p'), who = el('p'), top = el('p');
+  const outcome = el('div', { className: 'outcome', role: 'status' }, big, line, who, top);
   const toggle = el('button', { type: 'button', className: 'switch', role: 'switch' }, el('i', { ariaHidden: 'true' }), 'The childcare center closes for 12 months');
 
   const controls = SLIDERS.map(s => {
@@ -194,6 +194,7 @@ function sampleSchool(site) {
     who.textContent = closed
       ? `The other tenants still pay ${dollars(usual.other)}.`
       : `The childcare center pays ${dollars(usual.childcare)} a year in rent. Other tenants pay ${dollars(usual.other)}.`;
+    top.textContent = priceText(topPrice(tuition, { ...changes, full: now.full }), site.state);
     const careOn = Math.round(care.length * full), restOn = Math.round(rest.length * now.other_let);
     care.forEach((r, i) => r.classList.toggle('on', i < careOn));
     rest.forEach((r, i) => r.classList.toggle('on', i < restOn));
@@ -248,6 +249,7 @@ function drawCountry() {
   $('facade').ariaLabel = `A drawing of a school with ${total} windows, one for each closed school in a childcare shortage area. ${groups.alone} are lit, ${groups.partner} are half lit and ${groups.no_price} have no price.`;
   $('legend').replaceChildren(...['alone', 'partner', 'no_price'].map(g => el('li', {}, mark(g), el('b', {}, number(groups[g])), ` ${LEGEND[g]}`)));
   $('country-lead').textContent = `${number(candidates)} regular public schools closed between 2020 and 2024 and had no school operating there afterward. ${total} of them are in places short of childcare, and ${millions(near.all_shortage_candidates)} children under 6 live within 5 miles.`;
+  $('ca-alone').textContent = `${sites.filter(s => s.group === 'alone' && s.state === 'CA').length} of the ${groups.alone}`;
   $('group-rows').replaceChildren(...['alone', 'partner', 'no_price'].map(g => el('tr', {},
     el('th', { scope: 'row' }, mark(g), GROUPS[g]), el('td', { className: 'num' }, number(groups[g])), el('td', { className: 'num' }, number(near[g])))));
   const most = Math.max(...Object.values(changes));

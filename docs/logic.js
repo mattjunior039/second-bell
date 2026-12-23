@@ -35,6 +35,12 @@ export function leadText(lead) {
   };
 }
 
+export function priceText(top, state) {
+  if (top <= 0) return 'Even if the school were free, it would not earn 6%.';
+  return `The most we could pay and still earn 6% is about $${(top / 1e6).toFixed(1)} million, or $${number(top * 0.06 / 1000)},000 a year for a long lease.`
+    + (state === 'CA' ? ' California districts agreed to prices from $8 million to $13 million for closed schools in 2026, so only a lease could work here.' : '');
+}
+
 export function answers(s) {
   const circle = s.rural ? 10 : 5;
   const ratio = s.spaces

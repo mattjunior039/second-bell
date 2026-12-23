@@ -21,6 +21,12 @@ export function yearlyReturn(tuition, changes = {}) {
   return cost > 0 ? net / cost : null;
 }
 
+// The purchase price at which the sample school earns exactly the target. Below zero: not even for free.
+export function topPrice(tuition, changes = {}, target = 0.06) {
+  const { net, cost } = yearlyIncome(tuition, { ...changes, buy: 0 });
+  return net / target - cost;
+}
+
 export function showReturn(r) {
   return Number.isFinite(r) ? `${(r * 100).toFixed(1)}% a year` : "can't be worked out";
 }

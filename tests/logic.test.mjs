@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answers, checkedText, findPlace, handCheck, leadText, nearest, tidyName } from '../docs/logic.js';
+import { answers, checkedText, findPlace, handCheck, leadText, nearest, priceText, tidyName } from '../docs/logic.js';
 
 const site = (more = {}) => ({
   id: '1', name: 'Oak', lat: 34, lon: -118, closed: 2021, rural: false, kids: 5000, spaces: 1000, able: 3000,
@@ -122,4 +122,10 @@ test('a lead that was left out for its data says so', () => {
   assert.doesNotMatch(leadText(lead).need, /But/);
   assert.match(leadText({ ...lead, patchy: true }).need, /list of centers looks incomplete here/);
   assert.match(leadText({ ...lead, holds: false }).need, /state's current list of centers gives a different answer/);
+});
+
+test('the price line gives a price and a lease, and says when even free is too much', () => {
+  assert.equal(priceText(2071250, 'MN'), 'The most we could pay and still earn 6% is about $2.1 million, or $124,000 a year for a long lease.');
+  assert.match(priceText(2071250, 'CA'), /California .* lease/);
+  assert.equal(priceText(-5, 'MN'), 'Even if the school were free, it would not earn 6%.');
 });

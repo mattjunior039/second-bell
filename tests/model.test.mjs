@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { showReturn, yearlyIncome, yearlyReturn } from '../docs/model.js';
+import { showReturn, topPrice, yearlyIncome, yearlyReturn } from '../docs/model.js';
 
 const cases = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url)));
 
@@ -24,4 +24,11 @@ test('splits rent by who pays it', () => {
   assert.equal(Math.round(y.childcare), 168750);
   assert.equal(Math.round(y.other), 216000);
   assert.equal(yearlyIncome(15000, { full: 0 }).childcare, 0);
+});
+
+test('the most we could pay is the price that earns exactly 6%', () => {
+  const top = topPrice(15000);
+  assert.ok(Math.abs(yearlyReturn(15000, { buy: top }) - 0.06) < 1e-9);
+  assert.equal(Math.round(top / 1000), 2071);
+  assert.ok(topPrice(15000, { full: 0, other_rent: 1 }) < 0);
 });
