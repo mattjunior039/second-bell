@@ -61,3 +61,18 @@ Added on 22 December 2026, before the search it describes. Hand checks of 50 sch
 - **Changed after seeing results, 22 December 2026:** two New Orleans buildings ranked near the top because the national center list has only 7 centers in the whole city. We now compare the list with the Census Bureau's 2023 count of childcare businesses. A place is **patchy** if more than a quarter of its children live in a county where the list has fewer than half as many centers as that count. Patchy leads are left out of the first 10. In the main study patchy schools stay in their group, but their pages say so.
 - A lead must be named, in words or on a list, by its source. One Vallejo school was dropped for this reason.
 - **Changed after seeing results, 22 December 2026:** a California lead must also get the same answer on the state's own current list of centers, which is newer than the national one. Lakeview Elementary in Oakland does not, so it is left out. Next in line was Dundee Elementary in Oregon, but its county is patchy (11 centers listed, 29 counted). That leaves nine buildings, and we list nine. We have no such list for other states.
+
+## Where the sample school's numbers stand
+
+Added on 22 December 2026, after the first results but before the new counts below were run. We looked for better sources. **No number or cut-off in the sample school changed.** We kept them because the sources surround them, and we added tests for the places where they could be wrong.
+
+| Our number | What we found | What we do |
+|---|---|---|
+| Other tenants pay $8 a square foot | Missoula, Montana's schools raised their lowest rent for new leases from $8 to $12 in July 2026. A school in Higley, Arizona gets $12, plus a share of utilities. Georgia childcare centers pay a middle rent or mortgage of $6.17 in rural areas and $13.93 around Atlanta (state survey, 2023) | Keep $8 |
+| Tenants pay their own bills | In the Georgia survey, utilities, insurance and upkeep add $6.73 (the three middle values added up). If the owner paid those, $8 would leave $1.27 | New test: owner pays the bills |
+| Childcare rent is 15% of tuition | Trade guides say 10% to 15%, some up to 20%. At Georgia's prices our 15% comes to about $7.50 a square foot, below that state's middle rent of $11.51 | New test: 10% |
+| The center is 75% full | KinderCare, the largest US chain, reported about 68% in 2025 | New test: 67% full |
+| The school costs $2.0 million | Most closed schools in 12 cities sold for $200,000 to $1 million (Pew, 2005 to 2012). One near Birmingham, Alabama sold for $1.25 million in 2024. In California, Inglewood agreed to pay $12 million for 3 acres in 2026 | New tests: $1 million and $5 million. Each school's page also shows the most we could pay |
+| Repairs cost $40 a square foot | We found no good national source. Full rebuilds cost $125 to $300 | New test: $80 |
+
+**The most we could pay** is the purchase price at which the sample school earns exactly 6%. Six percent of that price is also the most we could pay each year for a long lease.
