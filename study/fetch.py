@@ -10,6 +10,8 @@ from pathlib import Path
 RAW = Path(__file__).parent.parent / "data" / "raw"
 CENSUS = "https://www2.census.gov/"
 ACS = CENSUS + "programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-"
+# Businesses by county and trade, 2023
+COUNTY_BUSINESS = CENSUS + "programs-surveys/cbp/datasets/2023/cbp23co.zip"
 GAZ = CENSUS + "geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_tracts_national.zip"
 CENTERS = ("https://services5.arcgis.com/HDRa0B57OVrv2E1q/arcgis/rest/services/Child_Care_Centers/FeatureServer/0/query"
            "?where=1%3D1&f=json")
@@ -101,6 +103,7 @@ def fetch_all():
     save("b19131.dat", lambda: [get(ACS + "b19131.dat")])
     save("cenpop.txt", lambda: [get(CENSUS + "geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt")])
     save("gaz_tracts.txt", lambda: [zipfile.ZipFile(io.BytesIO(get(GAZ))).read("2023_Gaz_tracts_national.txt")])
+    save("cbp23co.txt", lambda: [zipfile.ZipFile(io.BytesIO(get(COUNTY_BUSINESS))).read("cbp23co.txt")])
     save("cpi.json", lambda: [get(CPI)])
     save("centers.json", as_json(centers))
     save("closed.json", as_json(closed))

@@ -1,5 +1,5 @@
 import { CITIES } from './cities.js';
-import { answers, checkedText, findPlace, handCheck, nearest, tidyName } from './logic.js';
+import { answers, checkedText, findPlace, handCheck, leadText, nearest, tidyName } from './logic.js';
 import { SAMPLE, showReturn, yearlyIncome, yearlyReturn } from './model.js';
 
 const $ = id => document.getElementById(id);
@@ -31,7 +31,7 @@ function el(tag, props = {}, ...children) {
 }
 const mark = group => el('span', { className: `win mark ${group}`, ariaHidden: 'true' });
 
-let sites = [], byId = new Map(), summary, map, dots, pins, here, place = null;
+let sites = [], leads = [], byId = new Map(), summary, map, dots, pins, here, place = null;
 
 // ---------- The building at the top ----------
 function drawFacade() {
@@ -79,6 +79,23 @@ function drawMap() {
     point.bindTooltip(() => el('span', {}, `${s.title}, ${s.city}`)).on('click', () => { location.hash = `school=${s.id}`; });
     point.addTo(s.group === 'none' ? dots : pins);
   }
+}
+
+// ---------- Buildings that may be available ----------
+function leadRow(lead) {
+  const { need, source } = leadText(lead);
+  return el('li', {}, mark(lead.group), el('div', {},
+    el('b', {}, lead.name),
+    el('span', {}, `${lead.address}, ${lead.city}, ${lead.state}`),
+    el('span', {}, `${GROUPS[lead.group]}, on paper. ${need}`),
+    el('span', {}, `${lead.note} `, el('a', { href: lead.link, ariaLabel: `${source}, for ${lead.name}` }, source))));
+}
+
+function drawLeads() {
+  const rest = leads.filter(l => !l.first);
+  $('lead-rows').replaceChildren(...leads.filter(l => l.first).map(leadRow));
+  $('lead-more').replaceChildren(...rest.map(leadRow));
+  $('lead-more-count').textContent = rest.length;
 }
 
 // ---------- Search ----------
@@ -246,6 +263,7 @@ function drawCountry() {
   $('conversion-rows').replaceChildren(...summary.conversions.map(c => el('tr', {}, el('th', { scope: 'row' }, c.place),
     el('td', { className: 'num' }, `$${c.cost / 1e6} million`), el('td', { className: 'num' }, number(c.children)), el('td', { className: 'num' }, showReturn(c.ret)))));
   $('unknown-sizes').textContent = `${Math.round(summary.center_sizes_unknown * 100)}%`;
+  $('patchy').textContent = summary.patchy;
   $('hero-checked').textContent = checkedText(summary.checks);
 }
 
@@ -270,7 +288,7 @@ function route() {
 
 async function start() {
   try {
-    [sites, summary] = await Promise.all(['data/sites.json', 'data/summary.json'].map(async f => {
+    [sites, summary, leads] = await Promise.all(['data/sites.json', 'data/summary.json', 'data/leads.json'].map(async f => {
       const r = await fetch(f);
       if (!r.ok) throw new Error(`${f}: ${r.status}`);
       return r.json();
@@ -282,6 +300,7 @@ async function start() {
   }
   for (const s of sites) { s.title = tidyName(s.name); s.city = tidyName(s.city); }
   byId = new Map(sites.map(s => [s.id, s]));
+  drawLeads();
   drawCountry();
   drawFacade();
   setTimeout(() => $('facade').classList.add('done'), 2500); // light up once, not on every visit

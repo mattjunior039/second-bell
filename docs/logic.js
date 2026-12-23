@@ -24,6 +24,17 @@ export function tidyName(name) {
 
 const yesNo = answer => (answer ? 'Yes' : 'No');
 
+export function leadText(lead) {
+  const [year, month] = lead.source_date.split('-');
+  const when = month ? `${new Date(year, month - 1).toLocaleString('en-US', { month: 'long' })} ${year}` : year;
+  return {
+    need: `${number(lead.kids)} children under 6 and ${number(lead.spaces)} licensed spaces within ${lead.rural ? 10 : 5} miles.`
+      + (lead.patchy ? ' But the national list of centers looks incomplete here.' : '')
+      + (lead.holds === false ? " But the state's current list of centers gives a different answer." : ''),
+    source: `Source, ${when}`,
+  };
+}
+
 export function answers(s) {
   const circle = s.rural ? 10 : 5;
   const ratio = s.spaces
@@ -37,7 +48,8 @@ export function answers(s) {
     {
       question: 'Is there a childcare shortage?', answer: yesNo(s.short),
       detail: `${number(s.kids)} children under 6 and ${s.spaces ? number(s.spaces) : 'no'} licensed spaces within ${circle} miles.${ratio} `
-        + 'We say yes above 3 for each space, if at least 500 children live there.',
+        + 'We say yes above 3 for each space, if at least 500 children live there.'
+        + (s.patchy ? ' But the national list of centers looks incomplete here, so the shortage may be smaller than this.' : ''),
     },
     {
       question: 'Can families fill it?', answer: known ? yesNo(s.fill) : NO_PRICE,

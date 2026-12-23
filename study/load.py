@@ -70,6 +70,17 @@ def centers():
 
 
 @lru_cache
+def patchy_counties():
+    """Counties where the center list has under half as many centers as the Census counts childcare businesses."""
+    b = pd.read_csv(RAW / "cbp23co.txt", dtype=str, usecols=["fipstate", "fipscty", "naics", "est"])
+    b = b[b.naics.str.strip("/-").eq("624410")]
+    # Connecticut changed its county codes in 2022, so its rows cannot be compared.
+    businesses = b.assign(county=b.fipstate.str.zfill(2) + b.fipscty.str.zfill(3), est=b.est.astype(int)).query("est >= 10 and fipstate != '09'")
+    listed = pd.DataFrame(json.loads((RAW / "centers.json").read_text())).COUNTYFIPS.astype(str).str.zfill(5).value_counts()
+    return {c for c, n in zip(businesses.county, businesses.est) if listed.get(c, 0) < n / 2}
+
+
+@lru_cache
 def _state_codes():
     """Census state number to postal code, for the 50 states and DC."""
     g = pd.read_csv(RAW / "gaz_tracts.txt", sep="\t", dtype=str, usecols=["USPS", "GEOID"])

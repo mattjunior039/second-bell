@@ -17,6 +17,7 @@
   <a class="brand" href="#">Second Bell</a>
   <nav aria-label="Main">
     <a href="#find">Find a school</a>
+    <a href="#leads">Vacant or surplus</a>
     <a href="#country">The country</a>
     <a href="#how">How we know</a>
   </nav>
@@ -53,6 +54,17 @@
         <ol id="results" class="results"></ol>
       </div>
       <div id="map" class="map" role="region" aria-label="Map of closed schools. The list has the same schools as links."></div>
+    </section>
+
+    <section id="leads" class="wrap leads" aria-labelledby="leads-title">
+      <h2 id="leads-title">The first buildings to look at</h2>
+      <p>The federal list does not say which schools are empty, so we also searched the other way. The owner, a sale listing or a news report from 2025 or 2026 says each of these is vacant, surplus or up for sale or lease. They are in order of how many children nearby have no childcare space, with at most one for each owner.</p>
+      <p><strong>We have not called the owners or visited.</strong> Some owners may only lease, and some may say no.</p>
+      <ol id="lead-rows" class="results"></ol>
+      <details>
+        <summary><span id="lead-more-count"></span> more buildings we found</summary>
+        <ul id="lead-more" class="results"></ul>
+      </details>
     </section>
 
     <section id="country" class="country" aria-labelledby="country-title">
@@ -101,6 +113,7 @@
       <ul>
         <li>The federal list is not a list of empty buildings. We looked up 50 schools: the 25 in each group with the most children per missing space, one for each district. They are not a random sample, so the rest of the list may differ. Some were never closed, or were programs inside a building that is still open.</li>
         <li>The national list of childcare centers is mostly from 2018 and 2019. <span id="unknown-sizes"></span> of its centers do not list a size, so we used the middle size in their state. We tested California against the state's own list from December 2026: 52 of its 55 schools that could stand on their own still could, and 2 more joined them.</li>
+        <li>In some counties the national list has fewer than half as many centers as the Census Bureau counts childcare businesses. New Orleans is one. <span id="patchy"></span> of the schools above are in places like that, so their shortage may be smaller than it looks. Their pages say so, and we left such places out of the first buildings to look at.</li>
         <li>Rents, repairs and purchase prices are our assumptions, the same everywhere. Real buildings will differ.</li>
         <li>Each school is judged as if it were the only one to reopen. Schools close together would share the same families.</li>
         <li>Indiana and New Mexico do not publish childcare prices, so we give no answer on price there.</li>
@@ -112,6 +125,7 @@
         <li>Schools: <a href="https://educationdata.urban.org/">Urban Institute Education Data Portal</a>, federal school directory, 2015 to 2024</li>
         <li>Children and family income: <a href="https://www.census.gov/programs-surveys/acs">US Census Bureau, American Community Survey</a>, 2019 to 2023</li>
         <li>Childcare centers: federal Child Care Centers file (Homeland Infrastructure Foundation-Level Data)</li>
+        <li>Childcare businesses: <a href="https://www.census.gov/programs-surveys/cbp.html">US Census Bureau, County Business Patterns</a>, 2023</li>
         <li>Childcare prices: <a href="https://www.dol.gov/agencies/wb/topics/featured-childcare">US Department of Labor, National Database of Childcare Prices</a>, through 2022</li>
         <li>Inflation: <a href="https://www.bls.gov/cpi/">US Bureau of Labor Statistics</a>, price index for day care and preschool</li>
       </ul>

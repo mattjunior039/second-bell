@@ -41,11 +41,15 @@ CONVERSIONS = [("Detroit", "MI", 1.0e6, 76), ("Austin", "TX", 3.0e6, 120),
 PORTLAND = {"lat": 40.4345, "lon": -84.9778, "weekly_price": 190, "reported": 2026}
 
 
-@lru_cache
-def _near(circle):
-    s, t, c = load.closed_schools(), load.tracts(), load.centers()
+def _around(s, circle):
+    t, c = load.tracts(), load.centers()
     miles = circle or np.where(s.rural, RURAL_MILES, TOWN_MILES)
     return load.within(s.lat, s.lon, t, miles), load.within(s.lat, s.lon, c, miles)
+
+
+@lru_cache
+def _near(circle):
+    return _around(load.closed_schools(), circle)
 
 
 def _able(tract_rows, income):
@@ -58,11 +62,12 @@ def _able(tract_rows, income):
 
 
 def study(circle=None, known_only=False, income_share=rules.INCOME_SHARE, price_factor=1.0, vouchers=False,
-          one_in=rules.ONE_IN, target=rules.RETURN_TARGET, model=None):
-    """Every closed school with its four answers and its group."""
-    s = load.closed_schools().copy()
-    near_tracts, near_centers = _near(circle)
+          one_in=rules.ONE_IN, target=rules.RETURN_TARGET, model=None, sites=None):
+    """Every closed school (or each of `sites`) with its four answers and its group."""
+    s = (load.closed_schools() if sites is None else sites).copy()
+    near_tracts, near_centers = _near(circle) if sites is None else _around(s, circle)
     kids, c = load.tracts().kids.to_numpy(), load.centers()
+    listed_badly = load.tracts().geoid.str[:5].isin(load.patchy_counties()).to_numpy()
     size = np.where(c.spaces_known, c.spaces, 0) if known_only else c.spaces.to_numpy()
     rows = []
     for site, tr, ce in zip(s.itertuples(), near_tracts, near_centers):
@@ -76,8 +81,9 @@ def study(circle=None, known_only=False, income_share=rules.INCOME_SHARE, price_
             fill = rules.can_fill(able, spaces, one_in)
             money = rules.money_works(latest, target, **(model or {}))
         short, cand = rules.shortage(k, spaces), rules.candidate(site.closed, site.open_miles)
-        rows.append((k, spaces, able, latest, source, short, fill, money, ret, cand, rules.group(short, fill, money, cand)))
-    columns = ["kids", "spaces", "able", "tuition", "price_source", "short", "fill", "money", "ret", "cand", "group"]
+        rows.append((k, spaces, able, latest, source, short, fill, money, ret, cand, rules.group(short, fill, money, cand),
+                     bool(kids[tr][listed_badly[tr]].sum() > k / 4)))
+    columns = ["kids", "spaces", "able", "tuition", "price_source", "short", "fill", "money", "ret", "cand", "group", "patchy"]
     return pd.concat([s, pd.DataFrame(rows, columns=columns, index=s.index)], axis=1)
 
 
@@ -154,13 +160,14 @@ def main():
         "national_share_short": round(national_shortage(), 3),
         "site_share_short": round(float((base.kids > 3 * base.spaces)[base.open_miles > rules.SAME_PLACE_MILES].mean()), 3),
         "center_sizes_unknown": round(float(1 - load.centers().spaces_known.mean()), 3),
+        "patchy": int(short_cand.patchy.sum()),
         "changes": counts,
         "portland": portland(base),
         "conversions": conversions(),
         "checks": dict(Counter(c["status"] for c in checks.values())),
     }
     keep = ["id", "name", "district", "city", "state", "lat", "lon", "closed", "rural", "kids", "spaces", "able", "tuition",
-            "price_source", "short", "fill", "money", "ret", "cand", "group"]
+            "price_source", "short", "fill", "money", "ret", "cand", "group", "patchy"]
     sites = json.loads(base[keep].round({"lat": 5, "lon": 5, "spaces": 0, "able": 0, "tuition": 0, "ret": 5}).to_json(orient="records"))
     for s in sites:
         found = checks.get(s["id"], {})

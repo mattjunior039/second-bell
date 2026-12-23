@@ -22,6 +22,7 @@
  "national_share_short": 0.412,
  "site_share_short": 0.322,
  "center_sizes_unknown": 0.23,
+ "patchy": 16,
  "changes": {
   "As planned": 119,
   "Return of at least 5%": 252,
@@ -76,8 +77,8 @@
   }
  ],
  "checks": {
-  "unknown": 16,
-  "in use": 28,
+  "unknown": 15,
+  "in use": 29,
   "sold": 2,
   "empty": 3,
   "torn down": 1

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answers, checkedText, findPlace, handCheck, nearest, tidyName } from '../docs/logic.js';
+import { answers, checkedText, findPlace, handCheck, leadText, nearest, tidyName } from '../docs/logic.js';
 
 const site = (more = {}) => ({
   id: '1', name: 'Oak', lat: 34, lon: -118, closed: 2021, rural: false, kids: 5000, spaces: 1000, able: 3000,
@@ -100,3 +100,26 @@ test('the count of taken buildings leaves out empty and unknown ones', () => {
 });
 
 test('with nothing looked up, the page says so', () => assert.match(checkedText({}), /have not checked/));
+
+test('a shortage is marked as shaky where the center list looks incomplete', () => {
+  const s = { kids: 9000, spaces: 100, able: 900, rural: false, short: true, fill: true, money: true, ret: 0.07, tuition: 15000, cand: true, closed: 2022, price_source: 'county' };
+  assert.match(answers({ ...s, patchy: true })[0].detail, /looks incomplete/);
+  assert.doesNotMatch(answers({ ...s, patchy: false })[0].detail, /looks incomplete/);
+});
+
+test('a lead says how many children and spaces are near, what is known, and when', () => {
+  const lead = { kids: 25497, spaces: 5349, rural: false, note: 'The town owns it.', source_date: '2026-10' };
+  assert.deepEqual(leadText(lead), {
+    need: '25,497 children under 6 and 5,349 licensed spaces within 5 miles.',
+    source: 'Source, October 2026',
+  });
+  assert.equal(leadText({ ...lead, source_date: '2026', rural: true }).source, 'Source, 2026');
+  assert.match(leadText({ ...lead, rural: true }).need, /10 miles/);
+});
+
+test('a lead that was left out for its data says so', () => {
+  const lead = { kids: 2992, spaces: 233, rural: false, note: '', source_date: '2026-04', patchy: false, holds: true };
+  assert.doesNotMatch(leadText(lead).need, /But/);
+  assert.match(leadText({ ...lead, patchy: true }).need, /list of centers looks incomplete here/);
+  assert.match(leadText({ ...lead, holds: false }).need, /state's current list of centers gives a different answer/);
+});
